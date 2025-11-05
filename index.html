@@ -611,7 +611,7 @@
                 <div style="padding: 10px 20px;">
                     <button class="btn btn-success" id="btnPrint" style="width: 100%; margin: 5px 0;"><i class="fas fa-print"></i> Imprimir Manual</button>
                     <button class="btn btn-secondary" id="btnSearch" style="width: 100%; margin: 5px 0;"><i class="fas fa-search"></i> Buscar en Manual</button>
-                    <button class="btn" id="btnToggleImages" style="width: 100%; margin: 5px 0;"><i class="fas fa-image"></i> Mostrar/Ocultar Imágenes</button>
+                   <!--   <button class="btn" id="btnToggleImages" style="width: 100%; margin: 5px 0;"><i class="fas fa-image"></i> Mostrar/Ocultar Imágenes</button>-->
                 </div>
             </div>
         </aside>
@@ -830,7 +830,7 @@
                 <h2>Módulo Catálogo (Administrador y Bibliotecario)</h2>
                 <p>Permite la gestión de los recursos de la biblioteca.</p>
                 
-                <h3>Autores/Categorías (CRUD)</h3>
+                <h3>Autores/Categorías/Editoriales (CRUD)</h3>
                 <p>El Administrador puede realizar las operaciones CRUD (Crear, Leer, Actualizar, Eliminar) en el maestro de autores y categorías.</p>
                 
                 <h3>Libros (CRUD)</h3>
@@ -845,13 +845,16 @@
                 <h2>Módulo Inventarios (Administrador y Bibliotecario)</h2>
                 <p>Gestiona las copias físicas de los libros.</p>
                 
-                <h3>Gestión de Copias</h3>
+                <h3>Gestión de Libros</h3>
                 <p>Permite dar de alta/baja a las copias individuales (usando baja lógica) y reasignar su ubicación.</p>
+
+                  <h3>Gestión de Movmientos de inmventario</h3>
+                <p>Permite dar a conocer movimientos en en inventario de libros.</p>
                 
-                <h3>Inventario Físico</h3>
+                <h3> Vitacora de Inventario</h3>
                 <p>El sistema soporta conteos cíclicos y el ajuste de existencias con una bitácora de diferencias.</p>
                 
-                <h3>Alertas</h3>
+                <h3>Alertas de inventario</h3>
                 <p>Se generan avisos por mínimos de copias disponibles o por libros extraviados/deteriorados.</p>
             </section>
             
@@ -870,26 +873,26 @@
                 <div class="step">
                     <span class="step-number">2</span>
                     <strong>Selección de Copia</strong>
-                    <p>Ingrese el código de barras de la copia del libro o use la búsqueda por título. El sistema calcula la Fecha de Vencimiento automáticamente según la política de la biblioteca.</p>
+                    <p>El cliente puede reservar un libre sin afectar el inventario en el cual coloca el numero de cola  que tiene el cliente para obtener el libro, luego de realizar la reserva se procede a ingresar el presatamo.</p>
                 </div>
                 
                 <div class="step">
                     <span class="step-number">3</span>
                     <strong>Confirmación</strong>
-                    <p>Solicitará la confirmación del préstamo.</p>
+                    <p>El sistema muestra las reservas del cliente selccionado se valida los datos y se registra y muestra la fecha en que se puede entregar los libro(15 dias).</p>
                 </div>
                 
                 <h3>Proceso de Devolución</h3>
                 <div class="step">
                     <span class="step-number">1</span>
                     <strong>Registro de Devolución</strong>
-                    <p>Al escanear o ingresar el código de la copia, el sistema verifica la fecha de vencimiento.</p>
+                    <p>selecciona el cliente y desplegara el listado de los prestamos que desa devolver, se le habilitara un campo de fecha dodne deberia de entregarlo y la fecha donde lo entrego y le habilita un checkbos aplica a la multa.</p>
                 </div>
                 
                 <div class="step">
                     <span class="step-number">2</span>
                     <strong>Cálculo de Multa</strong>
-                    <p>Si la devolución es tardía, se generará una Multa automáticamente, la cual quedará pendiente de cobro en el módulo financiero.</p>
+                    <p>evalua la fecha de prestamo vs de devolucion en la cual automaticamente hace el ajuste del valor de la multa.</p>
                 </div>
                 
                 <h3>Renovaciones</h3>
@@ -939,6 +942,9 @@
                     <li>Préstamos Vigentes (con fecha de vencimiento)</li>
                     <li>Reservas Activas</li>
                     <li>Historial de Multas pendientes o pagadas</li>
+                    <li>Facturas pagas y por pagar</li>
+                    <li>Devoluciones activas</li>
+
                 </ul>
                 
                 <h3>Consulta de Catálogo</h3>
@@ -1091,15 +1097,9 @@
                         <p>Los datos se actualizan automáticamente cuando hay cambios en el sistema principal.</p>
                     </div>
                     
-                    <div class="feature-card">
-                        <h4><i class="fas fa-qrcode"></i> Códigos QR</h4>
-                        <p>Genere códigos QR para identificación rápida en la biblioteca.</p>
-                    </div>
+                  
                     
-                    <div class="feature-card">
-                        <h4><i class="fas fa-download"></i> Modo Offline</h4>
-                        <p>Acceda a información básica incluso sin conexión a Internet.</p>
-                    </div>
+
                 </div>
                 
                 <h3>Limitaciones y Consideraciones</h3>
